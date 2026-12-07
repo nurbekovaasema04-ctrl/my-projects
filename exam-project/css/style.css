@@ -1,0 +1,84 @@
+/* Подключение шрифта Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* 1. CSS-переменные с твоим фирменным цветом */
+:root {
+  --color-primary: #6464E8; 
+  --color-bg: #f8fafc;        /* Светлый фон */
+  --color-text: #0f172a;      /* Темный текст */
+  --radius: 16px;             /* Скругление углов */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Анимация @keyframes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animation {
+  animation: fadeUp 0.8s ease-out;
+}
+
+/* 3. Grid (Сетка карточек) */
+.sectors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+/* 4. Позиционирование (sticky, relative, absolute) */
+.header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.sector-card {
+  position: relative;
+  border-radius: var(--radius);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.sector-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.sector-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 5. Адаптивный дизайн (медиазапросы под ТЗ) */
+@media (min-width: 768px) {
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .sectors-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
