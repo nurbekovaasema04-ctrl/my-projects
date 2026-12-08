@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет — DordoiGuide</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-50">
+
+  <!-- Шапка -->
+  <header class="header-sticky bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-2">
+        <span class="text-2xl font-bold text-indigo-600">DordoiGuide</span>
+      </a>
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-indigo-600 transition">Главная</a>
+        <a href="index.html#sectors" class="hover:text-indigo-600 transition">Сектора</a>
+        <a href="dashboard.html" class="text-indigo-600 font-semibold">Личный кабинет</a>
+      </nav>
+      <div class="flex items-center space-x-3">
+        <a href="index.html" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-lg transition">Выйти</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Основной контент личного кабинета -->
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    
+    <!-- Верхняя панель профиля -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-1 text-xs font-semibold text-indigo-600 bg-indigo-50 rounded-full mb-2">Личный профиль</span>
+        <h1 class="text-2xl font-bold text-slate-900">Привет, Асема!</h1>
+        <p class="text-sm text-slate-500 mt-1">Здесь хранятся твои сохранённые контейнеры, ряды и ориентиры на рынке Дордой.</p>
+      </div>
+      <div class="flex gap-3">
+        <a href="index.html#sectors" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-xl transition shadow-sm">
+          + Найти новый ряд
+        </a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- Левая колонка: Сохранённые точки (2/3 ширины) -->
+      <div class="lg:col-span-2 space-y-4">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Мои сохранённые контейнеры (3)</h2>
+
+        <!-- Точка 1 -->
+        <div class="sector-card bg-white p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="sector-badge" style="background-color: #6464E8;">Оберон</span>
+          <div>
+            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wider">Ряд 4 • Контейнер №118</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Кроссовки и спортивная обувь</h3>
+            <p class="text-sm text-slate-600 mt-1">Ориентир: заходить со стороны центральной аллеи, третий поворот направо возле кафе.</p>
+          </div>
+        </div>
+
+        <!-- Точка 2 -->
+        <div class="sector-card bg-white p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="sector-badge" style="background-color: #059669;">Джунхай</span>
+          <div>
+            <p class="text-xs font-semibold text-emerald-600 uppercase tracking-wider">Проход 2 • Контейнер №45</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Ткани и фурнитура (с мамой)</h3>
+            <p class="text-sm text-slate-600 mt-1">Ориентир: рядом с главным входом со стороны объездной дороги, синяя вывеска.</p>
+          </div>
+        </div>
+
+        <!-- Точка 3 -->
+        <div class="sector-card bg-white p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <span class="sector-badge" style="background-color: #d97706;">Кербен</span>
+          <div>
+            <p class="text-xs font-semibold text-amber-600 uppercase tracking-wider">Ряд 7 • Контейнер №12</p>
+            <h3 class="text-lg font-bold text-slate-900 mt-1">Аксессуары для телефона и чехлы</h3>
+            <p class="text-sm text-slate-600 mt-1">Ориентир: второй этаж крытого павильона, сразу у лестницы.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: Добавить новую точку в заметки (1/3 ширины) -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-fit">
+        <h2 class="text-lg font-bold text-slate-900 mb-4">Сохранить новую точку</h2>
+        <form action="dashboard.html" class="space-y-4">
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">Сектор рынка</span>
+            <select class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option>Центральный проход</option>
+              <option>Оберон</option>
+              <option>Кербен</option>
+              <option>Алкан базары</option>
+              <option>Джунхай</option>
+            </select>
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">Ряд и номер контейнера</span>
+            <input type="text" required placeholder="Например: 5 ряд, конт. 84"
+              class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </label>
+
+          <label class="block">
+            <span class="text-sm font-medium text-slate-700">Что там продают / ориентир</span>
+            <input type="text" required placeholder="Джинсы, рядом с выходом"
+              class="mt-1 w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </label>
+
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-lg text-sm transition cursor-pointer">
+            Добавить в список
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 text-center text-sm text-slate-500">
+      &copy; 2026 DordoiGuide. Навигатор по рынку Дордой.
+    </div>
+  </footer>
+
+</body>
+</html>
